@@ -37,6 +37,24 @@ scripts/bench.sh shots [millis]  # contact-sheet PNGs (sweep maps minute*50,
 scripts/bench.sh serve           # open in the shared browser viewer
 ```
 
+## Deploy (Coolify)
+
+`site/` is the complete static site: the vendored Panelbench viewer plus the
+**committed** wasm artifact (`app.wasm`). The Dockerfile is nginx-only — no
+Rust toolchain at deploy time, and the build context never needs the sibling
+panelbench repo (which Coolify's builder wouldn't have).
+
+After changing render/core code:
+
+```sh
+scripts/bench.sh site   # rebuild wasm + resync vendored viewer into site/
+git add site && git commit
+```
+
+Coolify setup: new resource → this repo → build pack **Dockerfile** → port
+**80** → health check path `/healthz` (the nginx config answers it; the
+image's HEALTHCHECK uses it too, mirroring recipe-rs).
+
 ## Firmware (planned)
 
 The hardware side reuses the flight-rs stack wholesale: `flight-hal`'s

@@ -8,6 +8,9 @@
 #                                    (sweep maps millis→minutes: minute*50,
 #                                     e.g. 20250 = 6:45 mid-dawn)
 #   scripts/bench.sh serve           build + open in the shared browser viewer
+#   scripts/bench.sh site            rebuild site/: wasm + re-vendored viewer
+#                                    (commit the result; the Dockerfile ships
+#                                    site/ as-is, no Rust at deploy time)
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -34,8 +37,15 @@ serve)
     echo "→ http://localhost:8941/?wasm=sunrise.wasm"
     python3 -m http.server 8941 -d "$PB/viewer"
     ;;
+site)
+    build
+    node "$PB/harness/smoke.mjs" "$WASM"
+    cp "$PB/viewer/index.html" "$PB/viewer/panelbench.js" site/
+    cp "$WASM" site/app.wasm
+    echo "site/ refreshed — review 'git diff --stat site' and commit"
+    ;;
 *)
-    echo "usage: scripts/bench.sh [test|shots|serve]" >&2
+    echo "usage: scripts/bench.sh [test|shots|serve|site]" >&2
     exit 2
     ;;
 esac

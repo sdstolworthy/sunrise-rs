@@ -1,0 +1,13 @@
+# syntax=docker/dockerfile:1
+
+# Static-only image: site/ carries the committed wasm artifact (rebuilt via
+# `scripts/bench.sh site`) plus the vendored Panelbench viewer, so no Rust
+# toolchain runs at deploy time and the build context never needs the sibling
+# panelbench repo.
+FROM nginx:1.27-alpine
+COPY site /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -qO- http://127.0.0.1/healthz >/dev/null 2>&1 || exit 1
