@@ -28,11 +28,13 @@ browser by scrubbing a clock slider — no 6am testing required.
 
 ## Run the emulator
 
+Expects the [panelbench](../panelbench/README.md) repo as a sibling directory:
+
 ```sh
-cargo build --release -p sunrise-web --target wasm32-unknown-unknown
-node ../panelbench/harness/smoke.mjs target/wasm32-unknown-unknown/release/sunrise_web.wasm
-cp target/wasm32-unknown-unknown/release/sunrise_web.wasm ../panelbench/viewer/app.wasm
-python3 -m http.server -d ../panelbench/viewer
+scripts/bench.sh test            # build wasm + Node smoke suite (no browser)
+scripts/bench.sh shots [millis]  # contact-sheet PNGs (sweep maps minute*50,
+                                 #   e.g. 20250 = 6:45 mid-dawn)
+scripts/bench.sh serve           # open in the shared browser viewer
 ```
 
 ## Firmware (planned)
