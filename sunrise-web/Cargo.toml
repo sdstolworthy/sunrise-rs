@@ -1,0 +1,13 @@
+[package]
+name = "sunrise-web"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sunrise-core = { path = "../sunrise-core" }
+sunrise-render = { path = "../sunrise-render" }
+panelbench = { path = "../../panelbench/panelbench", features = ["wasm-panic-handler"] }

@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["sunrise-core", "sunrise-render", "sunrise-web"]
+
+# Firmware, when it lands, gets its own workspace (firmware/) with the esp
+# toolchain scoped inside it — bare `cargo` here stays host-native.
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
